@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - File Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 32px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            text-align: center;
+            min-width: 320px;
+        }
+        .upload-btn {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+        .upload-btn:hover {
+            background: #0056b3;
+        }
+        .file-select-box {
+            margin-top: 18px;
+            padding: 20px 16px 16px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fafbfc;
+            position: relative;
+            display: inline-block;
+            min-width: 260px;
+            animation: fadeIn 0.2s;
+        }
+        .cross-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .cross-btn:hover {
+            color: #e74c3c;
+        }
+        .file-input {
+            margin-bottom: 12px;
+            display: block;
+            width: 100%;
+        }
+        .submit-btn {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover {
+            background: #1e7e34;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95);}
+            to { opacity: 1; transform: scale(1);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to File Upload</h2>
+        <button class="upload-btn" id="showFileSelect">Upload File</button>
+        <form id="fileForm" action="/upload" method="post" enctype="multipart/form-data" style="display:none;">
+            <div class="file-select-box" id="fileSelectBox">
+                <button type="button" class="cross-btn" id="hideFileSelect">&times;</button>
+                <input class="file-input" type="file" name="file" id="fileInput" required>
+                <button class="submit-btn" type="submit">Upload</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        const showBtn = document.getElementById('showFileSelect');
+        const fileForm = document.getElementById('fileForm');
+        const hideBtn = document.getElementById('hideFileSelect');
+
+        showBtn.addEventListener('click', () => {
+            fileForm.style.display = 'block';
+            showBtn.style.display = 'none';
+        });
+
+        hideBtn.addEventListener('click', () => {
+            fileForm.style.display = 'none';
+            showBtn.style.display = 'inline-block';
+            document.getElementById('fileInput').value = '';
+        });
+    </script>
+</body>
+</html>
