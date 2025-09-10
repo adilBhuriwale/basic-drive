@@ -7,20 +7,3 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET, // e.g. 'your-api-secret'
 });
 
-
-   const upload = async (filePath) => {
-    try {
-        if (!filePath) {
-            throw new Error('File path is required for upload.');
-        }
-
-        const result = await cloudinary.uploader.upload(filePath);
-        console.log('File uploaded to Cloudinary:', result);
-        return result;
-    } catch (error) {
-        console.error('Error uploading file to Cloudinary:', error);
-        throw error;
-    }
-};
-
-module.exports = upload;
