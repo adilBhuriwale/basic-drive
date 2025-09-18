@@ -4,7 +4,6 @@ const { upload } = require("../config/imageKit");
 const router = express.Router();
 
 
-
 router.get('/upload', (req,res) => {
     res.render('home');
 });
