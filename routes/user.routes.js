@@ -38,10 +38,12 @@ router.post('/register',
             password: hashPassword
         });
                  res.json(newUser);
-        
-
 
 });
+
+router.get("/login",(req,res) => {
+    res.render("login")
+})
 
 
 router.post('/login',
@@ -83,9 +85,7 @@ async (req,res) => {
     }, process.env.JWT_SECRET)
 
     res.cookie('token', token)
-    res.render('home')
-    
-   
+    res.redirect('/upload');
 })
 
 
