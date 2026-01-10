@@ -85,7 +85,7 @@ async (req,res) => {
     }, process.env.JWT_SECRET)
 
     res.cookie('token', token)
-    res.redirect('/upload');
+    res.redirect('/upload') 
 })
 
 

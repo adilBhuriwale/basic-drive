@@ -30,7 +30,9 @@
             font-size: 16px;
             cursor: pointer;
             transition: background 0.2s;
-            margin-bottom: 10px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
         }
         .upload-btn:hover {
             background: #0056b3;
@@ -85,9 +87,8 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>Welcome to File Upload</h2>
-        <button class="upload-btn" id="showFileSelect">Upload File</button>
+    
+                <button class="upload-btn" id="showFileSelect">Upload File</button>
         <form id="fileForm" action="/upload" method="post" enctype="multipart/form-data" style="display:none;">
             <div class="file-select-box" id="fileSelectBox">
                 <button type="button" class="cross-btn" id="hideFileSelect">&times;</button>
@@ -95,7 +96,7 @@
                 <button class="submit-btn" type="submit">Upload</button>
             </div>
         </form>
-    </div>
+    
     <script>
         const showBtn = document.getElementById('showFileSelect');
         const fileForm = document.getElementById('fileForm');

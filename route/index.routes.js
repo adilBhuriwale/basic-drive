@@ -6,10 +6,11 @@ const fileModel = require("../models/file.model");
 const authMiddleware = require("../middlewares/auth");
 
 
-router.get('/upload',authMiddleware, (req,res) => {
-  const userFiles = fileModel.find({user: req.user._id});
+router.get('/upload',authMiddleware, async (req,res) => {
+  const userFiles = await fileModel.find({user: req.user._id});
+      
   console.log(userFiles);
-    res.render('home');
+  res.render('home', { files: userFiles });
 });
 
 
